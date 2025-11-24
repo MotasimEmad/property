@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package properties;
+
+service PropertyService {
+    rpc ApprovelListing(ListingApprovalRequest) returns (ListingApprovalResponse);
+}
+
+message ListingApprovalRequest {
+  string product_mirror_id = 1;
+  string status = 2;
+}
+
+message ListingApprovalResponse {
+  string message = 1;
+  bool success = 2;
+}

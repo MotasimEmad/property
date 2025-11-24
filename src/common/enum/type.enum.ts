@@ -1,0 +1,9 @@
+
+export enum UserType {
+    BUSINESS_MOTORS = 'B2BM',
+    BUSINESS_JOBS = 'B2BJ',
+    BUSINESS_PROPERTIES = 'B2BP',
+    INDIVIDUAL = 'B2C',
+    APPLICATION = 'APP',
+    CUSTOMER_SUPPORT = 'CS'
+}

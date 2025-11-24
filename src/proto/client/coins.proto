@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package coins;
+
+service CoinService {
+    rpc GetBalance (UserRequest) returns (UserBalance);
+    rpc DetectionCoins (DetectionCoinsUserRequest) returns (DetectionCoinsResponse);
+    rpc LogCoins (logCoinsRequest) returns (logCoinsResponse);
+}
+
+message UserRequest {
+    string userId = 1;
+}
+
+message UserBalance {
+    int32 total_amount = 1;
+    int32 used_coins = 2;
+    int32 remaining_coins = 3;
+}
+
+message DetectionCoinsUserRequest {
+    string userId = 1;
+    float coins = 2;
+}
+
+message DetectionCoinsResponse {
+    string coins_status = 1;
+}
+
+message logCoinsRequest {
+    string type = 1;
+    string product_id = 2;
+    string user_id = 3;
+    string coins = 4;
+}
+
+message logCoinsResponse {
+    string message = 1;
+    bool success = 2;
+}

@@ -1,0 +1,215 @@
+syntax = "proto3";
+package listing;
+import "google/protobuf/timestamp.proto";
+
+service ListingService {
+  rpc CreateProductMirror (ProductMirrorRequest) returns (ProductMirrorResponse);
+  rpc UpdateProductMirror (UpdateProductMirrorRequest) returns (UpdateProductMirrorResponse);
+  rpc DeleteProductMirror (ProductMirrorByIdRequest) returns (ProductMirrorByIdResponse);
+
+  rpc AddFavourite (FavouriteRequest) returns (FavouriteResponse);
+  rpc DeleteFavourite (FavouriteRequest) returns (FavouriteResponse);
+
+  rpc CreateUserSearch (UserSearchRequest) returns (UserSearchResponse);
+  rpc DeactivateListing (ListingDeactivateRequest) returns (ListingDeactivateResponse);
+
+  rpc CheckListingStatus (CheckListingStatusRequest) returns (CheckListingStatusResponse);
+}
+
+//----------------------------------------------- //
+
+message ProductMirrorRequest {
+  string product_id = 1;
+  string user_id = 2;
+  string cdn_key = 3;
+  string module = 4;
+  string country_code = 5;
+  string snap_data = 6;
+  string status = 7;
+  string image_processing = 8;
+}
+
+message ProductMirrorResponse {
+  string product_mirror_id = 1;
+  string message = 2;
+}
+
+message UpdateProductMirrorRequest {
+  string product_mirror_id = 1;
+  string user_id = 2;
+  string cdn_key = 3;
+  string module = 4;
+  string country_code = 5;
+  string snap_data = 6;
+  string status = 7;
+  string image_processing = 8;
+}
+
+message UpdateProductMirrorResponse {
+  string message = 1;
+}
+
+message ProductMirrorByIdRequest {
+  string product_mirror_id = 1;
+}
+
+message ProductMirrorByIdResponse {
+  string message = 1;
+}
+
+// ---------------------------------------------- //
+
+message UserRequest {
+  int32 productId = 1;
+  string userId = 2;
+  string title = 3;
+  int32 price = 4;
+  string updated_at = 5;
+  string expired_at = 6;
+  string module = 7;
+  repeated string urls = 8;
+  string countryCode = 9;
+  string currency = 10;
+  string rentFrequency = 11;
+  string categoryId = 12;
+  string categoryLabel = 13;
+  string categoryPath = 14;
+  string productPath = 15;
+}
+
+message ProductReferenceResponse {
+  int32 productId = 1;
+  string userId = 2;
+  string title = 3;
+  int32 price = 4;
+  string updated_at = 5;
+  string expired_at = 6;
+  string module = 7;
+  repeated string urls = 8;
+  string countryCode = 9;
+  string currency = 10;
+  string rentFrequency = 11;
+  int32 categoryId = 12;
+  string categoryLabel = 13;
+  string categoryPath = 14;
+  string productPath = 15;
+}
+
+// ---------------------------------------------- //
+
+message UpdateProductReferenceRequest {
+  int32 productId = 1;
+  string userId = 2;
+  string title = 3;
+  int32 price = 4;
+  string updated_at = 5;
+  string expired_at = 6;
+  string module = 7;
+  repeated string urls = 8;
+  string countryCode = 9;
+  string currency = 10;
+  string rentFrequency = 11;
+  int32 categoryId = 12;
+  string categoryLabel = 13;
+  string categoryPath = 14;
+  string productPath = 15;
+}
+
+message UpdateProductReferenceResponse {
+  int32 productId = 1;
+  string userId = 2;
+  string title = 3;
+  int32 price = 4;
+  string updated_at = 5;
+  string expired_at = 6;
+  string module = 7;
+  repeated string urls = 8;
+  string countryCode = 9;
+  string currency = 10;
+  string rentFrequency = 11;
+  string categoryId = 12;
+  string categoryLabel = 13;
+  string categoryPath = 14;
+  string productPath = 15;
+}
+
+// ---------------------------------------------- //
+
+message DeleteProductReferenceRequest {
+  int32 productId = 1;
+  string module = 2;
+}
+
+message DeleteProductReferenceResponse {
+  string message = 1;
+}
+
+// ---------------------------------------------- //
+
+message UserSearchRequest {
+  string title = 1;
+  string userId = 2;
+  string countryCode = 3;
+  string module = 4;
+  string path = 5;
+  string filters = 6;
+  bool notify_email = 7;
+}
+
+message UserSearchResponse {
+  string title = 1;
+  string userId = 2;
+  string countryCode = 3;
+  string module = 4;
+  string path = 5;
+  string filters = 6;
+  bool notify_email = 7;
+  string id = 8;
+  string search_id = 9;
+  string createdAt = 10;
+}
+
+// --------------------------------------------- //
+
+message ListingDeactivateRequest {
+  string countryCode = 1;
+  string userId = 2;
+  string productId = 3;
+  string newStatus = 4;
+  string oldStatus = 5;
+  string module = 6;
+}
+
+message ListingDeactivateResponse {
+  string countryCode = 1;
+  string userId = 2;
+  int32 productId = 3;
+  string newStatus = 4;
+  string oldStatus = 5;
+  string module = 6;
+}
+
+// -------------------------------------------------- //
+
+message FavouriteRequest{
+  string user_id = 1;
+  string module = 2;
+  string product_mirror_id = 3;
+}
+
+message FavouriteResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+// -------------------------------------------------- //
+
+message CheckListingStatusRequest{
+  int32 listing_id = 1;
+}
+
+message CheckListingStatusResponse {
+  string status = 1;
+}
+
+// -------------------------------------------------- //

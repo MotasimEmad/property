@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fynd-property
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fynd-property
+  template:
+    metadata:
+      labels:
+        app: fynd-property
+    spec:
+      containers:
+        - name: fynd-property
+          image: pressnavek2royal/fynd_property:latest
+          imagePullPolicy: Never  # Since it's a local image in Minikube
+          ports:
+            - containerPort: 3001 # Change this to your app's port
+          env:
+            - name: DATABASE_TYPE
+              value: "postgres"
+            - name: PORT
+              value: "3001"
+            - name: DATABASE_HOST
+              value: "161.97.122.119"
+            - name: DATABASE_PORT
+              value: "30007"
+            - name: DATABASE_USERNAME
+              value: "admin"
+            - name: DATABASE_PASSWORD
+              value: "admin"
+            - name: DATABASE_NAME
+              value: "properties_gcc"
+            - name: DATABASE_SCHEMA
+              value: "public"
+            - name: DATABASE_SYNCHRONIZE
+              value: "true"
+            - name: DATABASE_LOGGING
+              value: "true"
+            - name: DATABASE_SSL
+              value: "false"
+            - name: DATABASE_ENTITIES
+              value: "dist/**/*.entity.js"
+            - name: DATABASE_MIGRATIONS
+              value: "dist/database/migrations/*.js"
+            - name: DATABASE_MIGRATIONS_DIR
+              value: "src/database/migrations"
+            - name: DATABASE_MIGRATIONS_TABLE_NAME
+              value: "migrations"
+            - name: DATABASE_POOL_SIZE
+              value: "10"
+            - name: DATABASE_MAX_CONNECTIONS
+              value: "20"
+            - name: DATABASE_IDLE_TIMEOUT
+              value: "30000"
+            - name: DATABASE_CONNECT_TIMEOUT
+              value: "10000"
+            - name: DATABASE_CACHE_DURATION
+              value: "30000"
+            - name: DATABASE_CACHE_TYPE
+              value: "redis"
+            - name: DATABASE_CACHE_HOST
+              value: "localhost"
+            - name: DATABASE_CACHE_PORT
+              value: "6379"
+            - name: DATABASE_RETRY_ATTEMPTS
+              value: "10"
+            - name: DATABASE_RETRY_DELAY
+              value: "3000"
+            - name: NODE_ENV
+              value: "development"
+
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: properties
+spec:
+  selector:
+    app: fynd-property
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3001  # Must match the container port
+  type: NodePort  # Exposes the service on a Minikube-accessible port

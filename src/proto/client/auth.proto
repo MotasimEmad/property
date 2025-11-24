@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package auth;
+
+service AuthUserService {
+    rpc GetUserDetails (UserRequest) returns (UserDetails);
+}
+
+message UserRequest {
+    string userId = 1;
+}
+
+message UserDetails {
+    string userId = 1;
+    string firstName = 2;
+    string lastName = 3;
+    string email = 4;
+    string type = 5;
+    string error = 6;
+}
